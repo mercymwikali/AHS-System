@@ -64,6 +64,17 @@ Page 85446 "HMS Setup Doctor Card"
                 {
                     ApplicationArea = Basic, Suite;
                 }
+                field("Practitioner Identification Type"; Rec.practitioner_identification_type)
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the value of the Practitioner Identification Type field.', Comment = '%';
+                }
+                field("Practitioner Regulation Body"; Rec.practitioner_regulation_body)
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies the value of the Practitioner Regulation Body field.', Comment = '%';
+                }
+                
                 field(Email; Email)
                 {
                     ApplicationArea = Basic, Suite;

@@ -75,6 +75,12 @@ Query 85094 "Laboratory Line"
             column(Insurance_No; "Insurance No")
             {
             }
+            column(Treatment_No; "Treatment No")
+            {
+            }
+            column(Status; Status)
+            {
+            }
         }
     }
 }

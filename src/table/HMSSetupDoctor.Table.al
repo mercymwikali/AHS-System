@@ -139,11 +139,11 @@ table 85247 "HMS Setup Doctor"
             FieldClass = FlowField;
             // CalcFormula = count("HMS Treatment Form Header" where("Treatment Date" = field("Date Filter"), "Doctor ID" = field("Doctor ID"), Status = filter(TreatmentStatus::Completed)));
             CalcFormula = count("HMS Patient Charges" where("Doctor ID" = field("Doctor ID"), "Shortcut Dimension 3 Code" = filter('OP'), Date = field("Date Filter"), Posted = filter(true)));
-        }    
+        }
         field(50031; "Total IP"; Integer)
         {
             FieldClass = FlowField;
-            CalcFormula = count("HMS Patient Charges" where(Date = field("Date Filter"),  "Transaction Type" = filter('BED'), "Admitting Doctor" = field("Doctor ID")));
+            CalcFormula = count("HMS Patient Charges" where(Date = field("Date Filter"), "Transaction Type" = filter('BED'), "Admitting Doctor" = field("Doctor ID")));
         }
         field(50032; "IP Date Filter"; Date)
         {
@@ -152,6 +152,17 @@ table 85247 "HMS Setup Doctor"
         field(50033; "Discharge Date Filter"; Date)
         {
             FieldClass = FlowFilter;
+        }
+        field(50034; "practitioner_identification_type"; Option)
+        {
+            Caption = 'Practitioner Identification Type';
+            OptionMembers = ,"Registration number","National ID","Alien ID","Refugee ID";
+        }
+
+        field(50035; "practitioner_regulation_body"; Option)
+        {
+            Caption = 'Practitioner Regulation Body';
+            OptionMembers = ,KMPDC,COC,NCK,PPB;
         }
 
 

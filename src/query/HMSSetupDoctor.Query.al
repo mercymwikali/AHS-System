@@ -3,7 +3,11 @@ namespace HMISBC.HMISBC;
 query 85050 "HMS Setup Doctor"
 {
     Caption = 'HMS Setup Doctor';
-    QueryType = Normal;
+    QueryType = API;
+    EntitySetName='DoctorSetupList';
+    EntityName='hmsSetupDoctor';
+    APIPublisher='AHS';
+    APIGroup='AHS';
 
     elements
     {
@@ -76,6 +80,24 @@ query 85050 "HMS Setup Doctor"
             {
             }
             column(Title; Title)
+            {
+            }
+            column(ConsultationFloorNo; "Consultation Floor No")
+            {
+            }
+            column(ConsultationRoomNo; "Consultation Room No")
+            {
+            }
+            column(TotalOP; "Total OP")
+            {
+            }
+            column(TotalIP; "Total IP")
+            {
+            }
+            column(practitioner_identification_type; practitioner_identification_type)
+            {
+            }
+            column(practitioner_regulation_body; practitioner_regulation_body)
             {
             }
             column(UserID; "User ID")
