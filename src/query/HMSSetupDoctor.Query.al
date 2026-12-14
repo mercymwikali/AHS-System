@@ -1,5 +1,3 @@
-namespace HMISBC.HMISBC;
-
 query 85050 "HMS Setup Doctor"
 {
     Caption = 'HMS Setup Doctor';

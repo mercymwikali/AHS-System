@@ -1,5 +1,11 @@
 Query 85131 Appointment
-{
+{Caption = 'Appointments';
+    QueryType = API;
+    APIPublisher = 'ahs';
+    APIGroup = 'ahs';
+    APIVersion = 'v1.0';
+    EntityName = 'appointmentQuery';
+    EntitySetName = 'patientQueries';
     OrderBy = descending(Appointment_Date);
 
     elements
@@ -121,11 +127,60 @@ Query 85131 Appointment
             column(SHAClaimNo; "SHA Claim No.")
             {
             }
+            column(Branch; Branch)
+            {
+            }
+            
+            column(DoctorName; "Doctor Name")
+            {
+            }
+            column(DoctorTimeIn; "Doctor Time In")
+            {
+            }
+            column(DoctorTimeOut; "Doctor Time Out")
+            {
+            }
+            column(DoctorsName; "Doctors Name")
+            {
+            }
+            column(Gender; Gender)
+            {
+            }
+            column(VisitType; "Visit Type")
+            {
+            }
+            column(SpecialClinics; "Special Clinics")
+            {
+            }
+            column(InsuranceNo; "Insurance No")
+            {
+            }
+            column(systemId; SystemId)
+            {
+            }
+            column(AdmNo; "Adm No.")
+            {
+            }
             
             dataitem(HMS_Patient; "HMS Patient")
             {
                 DataItemLink = "Patient No." = HMS_Appointment_Form_Header."Patient No.";
                 column(Search_Name; "Search Name")
+                {
+                }
+                column(activated; Activated)
+                {
+                }
+                column(principal; Principal)
+                {
+                }
+                column(principalMemberName; "Principal Member Name")
+                {
+                }
+                column(depandantPrincipleMember; "Depandant Principle Member")
+                {
+                }
+                column(schemeName; "Scheme Name")
                 {
                 }
             }

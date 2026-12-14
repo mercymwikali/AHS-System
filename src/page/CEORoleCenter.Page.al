@@ -751,7 +751,7 @@ page 85284 "CEO Role Center"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
-                    RunObject = Codeunit "Run Template Balance Sheet";
+                    RunObject = Codeunit "Run Acc. Sched. Balance Sheet";
                     ToolTip = 'Open a spreadsheet that shows your company''s assets, liabilities, and equity.';
                 }
                 action(ExcelTemplateIncomeStmt)
@@ -762,7 +762,7 @@ page 85284 "CEO Role Center"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
-                    RunObject = Codeunit "Run Template Income Stmt.";
+                    RunObject = Codeunit "Run Acc. Sched. Income Stmt.";
                     ToolTip = 'Open a spreadsheet that shows your company''s income and expenses.';
                 }
                 action(ExcelTemplateCashFlowStmt)
@@ -773,7 +773,7 @@ page 85284 "CEO Role Center"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
-                    RunObject = Codeunit "Run Template CashFlow Stmt.";
+                    RunObject = Codeunit "Run Acc. Sched. CashFlow Stmt.";
                     ToolTip = 'Open a spreadsheet that shows how changes in balance sheet accounts and income affect the company''s cash holdings.';
                 }
                 action(ExcelTemplateRetainedEarn)
@@ -784,7 +784,7 @@ page 85284 "CEO Role Center"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
-                    RunObject = Codeunit "Run Template Retained Earn.";
+                    RunObject = Codeunit "Run Acc. Sched. Retained Earn.";
                     ToolTip = 'Open a spreadsheet that shows your company''s changes in retained earnings based on net income from the other financial statements.';
                 }
                 // action(ExcelTemplateTrialBalance)

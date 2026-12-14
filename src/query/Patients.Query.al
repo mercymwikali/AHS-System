@@ -3,13 +3,17 @@ namespace HMISBC.HMISBC;
 query 85018 Patients
 {
     Caption = 'Patients';
-    QueryType = Normal;
+    QueryType = API;
+    APIPublisher = 'ahs';
+    APIGroup = 'ahs';
+    APIVersion = 'v1.0';
+    EntityName = 'patientQuery';
+    EntitySetName = 'patientQueries';
 
     elements
     {
         dataitem(HMSPatient; "HMS Patient")
         {
-
 
             column(Activated; Activated)
             {
@@ -89,15 +93,13 @@ query 85018 Patients
             column(DebtorAccount; "Debtor Account")
             {
             }
-            column(DentalCharges; "Dental Charges")
-            {
-            }
+
             column(DepandantPrincipleMember; "Depandant Principle Member")
             {
             }
             column(PrincipalMemberName; "Principal Member Name")
             {
-            }            
+            }
             column(Dependant; Dependant)
             {
             }
@@ -422,7 +424,30 @@ query 85018 Patients
             column(WithoutGlassesR6; "Without Glasses R.6")
             {
             }
-        }
+            column(ActiveCashier; "Active Cashier")
+            {
+            }
+
+            column(Balance; Balance)
+            {
+            }
+
+            column(CurrentLOUAmount; "Current LOU Amount")
+            {
+            }
+
+            column(MedicalDetailsNotCovered; "Medical Details Not Covered")
+            {
+            }
+
+            column(SystemCreatedBy; SystemCreatedBy)
+            {
+            }
+            column(SystemId; SystemId)
+            {
+            }
+
+}
     }
 
     trigger OnBeforeOpen()

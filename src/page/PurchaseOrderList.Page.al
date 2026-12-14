@@ -325,10 +325,10 @@ page 85237 "Purchase Order List."
                     ShortCutKey = 'F7';
                     ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
 
-                    trigger OnAction()
-                    begin
-                        Rec.OpenPurchaseOrderStatistics();
-                    end;
+                    // trigger OnAction()
+                    // begin
+                    //     Rec.OpenPurchaseOrderStatistics();
+                    // end;
                 }
                 action(Approvals)
                 {

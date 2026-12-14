@@ -21,17 +21,27 @@ page 85266 "Document Attachment Det Custom"
 
                     trigger OnDrillDown()
                     var
-                        FileManagement: Codeunit "File Management";
-                        TempBlob: Codeunit "Temp Blob";
+                        AttachmentInStream: InStream;
                         FileName: Text;
                     begin
-                        if "Document Reference ID".HasValue then
+                        if Rec."Document Reference ID".HasValue then
                             Rec.Export(true)
                         else begin
-                            FileName := FileManagement.BLOBImportWithFilter(
-                                TempBlob, ImportTxt, FileName, StrSubstNo(FileDialogTxt, FilterTxt), FilterTxt);
+                            if not UploadIntoStream(
+                                ImportTxt,
+                                '',
+                                StrSubstNo(FileDialogTxt, FilterTxt),
+                                FileName,
+                                AttachmentInStream)
+                            then
+                                exit;
+
                             if FileName <> '' then
-                                Rec.SaveAttachment(FromRecRef, FileName, TempBlob);
+                                Rec.SaveAttachmentFromStream(
+                                    AttachmentInStream,
+                                    FromRecRef,
+                                    FileName);
+
                             CurrPage.Update(false);
                         end;
                     end;
@@ -159,20 +169,21 @@ page 85266 "Document Attachment Det Custom"
 
         case RecRef.Number of
             DATABASE::Customer,
-          DATABASE::"Sales Header",
-          DATABASE::"Sales Line",
-          DATABASE::"Sales Invoice Header",
-          DATABASE::"Sales Invoice Line",
-          DATABASE::"Sales Cr.Memo Header",
-          DATABASE::"Sales Cr.Memo Line":
+            DATABASE::"Sales Header",
+            DATABASE::"Sales Line",
+            DATABASE::"Sales Invoice Header",
+            DATABASE::"Sales Invoice Line",
+            DATABASE::"Sales Cr.Memo Header",
+            DATABASE::"Sales Cr.Memo Line":
                 SalesDocumentFlow := true;
+
             DATABASE::Vendor,
-          DATABASE::"Purchase Header",
-          DATABASE::"Purchase Line",
-          DATABASE::"Purch. Inv. Header",
-          DATABASE::"Purch. Inv. Line",
-          DATABASE::"Purch. Cr. Memo Hdr.",
-          DATABASE::"Purch. Cr. Memo Line":
+            DATABASE::"Purchase Header",
+            DATABASE::"Purchase Line",
+            DATABASE::"Purch. Inv. Header",
+            DATABASE::"Purch. Inv. Line",
+            DATABASE::"Purch. Cr. Memo Hdr.",
+            DATABASE::"Purch. Cr. Memo Line":
                 PurchaseDocumentFlow := true;
         end;
 
@@ -254,6 +265,7 @@ page 85266 "Document Attachment Det Custom"
                     FlowFieldsEditable := false;
                 end;
         end;
+
         case RecRef.Number of
             DATABASE::"HMS Radiology Form Line":
                 begin
@@ -263,7 +275,8 @@ page 85266 "Document Attachment Det Custom"
 
                     FieldRef := RecRef.Field(2);
                     RecNo2 := FieldRef.Value;
-                    Rec.SetRange(Rec."No. 2", RecNo2);
+                    Rec.SetRange("No. 2", RecNo2);
+
                     FlowFieldsEditable := false;
                 end;
         end;
@@ -272,7 +285,9 @@ page 85266 "Document Attachment Det Custom"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterOpenForRecRef(var DocumentAttachment: Record "Document Attachment"; var RecRef: RecordRef)
+    local procedure OnAfterOpenForRecRef(
+        var DocumentAttachment: Record "Document Attachment";
+        var RecRef: RecordRef)
     begin
     end;
 }

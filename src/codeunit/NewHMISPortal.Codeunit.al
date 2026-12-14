@@ -227,9 +227,8 @@ codeunit 85014 NewHMISPortal
                         end;
                         if jObject.Get('residence', jToken) then
                             HMSPatientTbl."Place of Birth Village" := jToken.AsValue().AsText();
-                        // if jObject.Get('patientStatus', jToken) then begin
-                        //     TbPatient."Patient Status" := jToken.AsValue().AsInteger();
-                        // end;
+                        HMSPatientTbl."Patient Status" := HMSPatientTbl."Patient Status"::Alive;
+
 
 
                         if HMSPatientTbl.Insert(true) then begin
@@ -318,9 +317,8 @@ codeunit 85014 NewHMISPortal
                             end;
                             if jObject.Get('residence', jToken) then
                                 HMSPatientTbl."Place of Birth Village" := jToken.AsValue().AsText();
-                            // if jObject.Get('patientStatus', jToken) then begin
-                            //     TbPatient."Patient Status" := jToken.AsValue().AsInteger();
-                            // end;
+                            HMSPatientTbl."Patient Status" := HMSPatientTbl."Patient Status"::Alive;
+
                             if HMSPatientTbl.Modify(true) then begin
                                 status := 'success';
                                 msg := DocNo;
@@ -487,6 +485,8 @@ codeunit 85014 NewHMISPortal
             Error('Patient no %1 not found.', patientNo);
     end;
     // Appointment Form Header OPerations New Ndirangu
+   
+   
     [ServiceEnabled]
     procedure FnAppointmentFormHeader(jString: Text) returnValue: Text
     var
@@ -504,8 +504,12 @@ codeunit 85014 NewHMISPortal
         staffNo := jToken.AsValue().AsCode();
         jObject.Get('myAction', jToken);
         myAction := jToken.AsValue().AsText();
-        if jObject.Get('recId', jToken) then
-            recId := jToken.AsValue().AsText();
+     if jObject.Get('recId', jToken) then
+    if not jToken.AsValue().IsNull() then
+        recId := jToken.AsValue().AsText();
+
+if recId = '' then
+    exit('{"status":"failed","msg":"recId is required to edit an appointment."}');
         case myAction of
             'edit', 'edit#save':
                 begin
@@ -532,8 +536,8 @@ codeunit 85014 NewHMISPortal
                             AppointmentFormHeader."Insurance LOU Amount" := jToken.AsValue().AsDecimal();
                             AppointmentFormHeader.Validate("Insurance LOU Amount");
                         end;
-                        if jObject.Get('status', jToken) then
-                            AppointmentFormHeader.Status := jToken.AsValue().AsInteger();
+                        // if jObject.Get('status', jToken) then
+                        //     AppointmentFormHeader.Status := jToken.AsValue().AsInteger();
 
                         AppointmentFormHeader."User ID" := FnGetStaffUserID(staffNo);
 

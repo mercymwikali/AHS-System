@@ -115,6 +115,24 @@ Query 85188 "Pharmacy Lines"
             column(InsuranceAmount; "Insurance Amount")
             {
             }
+            column(ActualPrice; "Actual Price")
+            {
+            }
+            column(LinkType; "Link Type")
+            {
+            }
+            column(LinkingNo; "Linking No.")
+            {
+            }
+            column(MaximumPrice; "Maximum Price")
+            {
+            }
+            column(MinimumPrice; "Minimum Price")
+            {
+            }
+            column(InsuranceTotalAmount; "Insurance Total Amount")
+            {
+            }
         }
     }
 }
